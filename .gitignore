@@ -1,0 +1,13 @@
+# 设备配置、订阅和打包文件留在本机。
+/local/
+*.conf
+*.yaml
+*.yml
+*.zip
+*.bak
+.env
+.env.*
+*.key
+*.pem
+*.p12
+.DS_Store
