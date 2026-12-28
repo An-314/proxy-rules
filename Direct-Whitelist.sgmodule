@@ -1,0 +1,19 @@
+#!name=Direct-Whitelist
+#!desc=指定域名及其子域名、Tailscale 相关域名与共享 IPv4 网段直连。
+
+[Rule]
+
+# Personal domains
+DOMAIN-SUFFIX,anzreww.top,DIRECT
+DOMAIN-SUFFIX,zsnbxhm.cn,DIRECT
+
+# University
+DOMAIN-SUFFIX,tsinghua.edu.cn,DIRECT
+
+# Linux
+DOMAIN-SUFFIX,airelinux.org,DIRECT
+
+# Tailscale
+DOMAIN-SUFFIX,ts.net,DIRECT
+IP-CIDR,100.64.0.0/10,DIRECT
+DOMAIN-SUFFIX,tailscale.com,DIRECT
