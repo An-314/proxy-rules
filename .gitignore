@@ -1,6 +1,8 @@
 # 设备配置、订阅和打包文件留在本机。
 /local/
 *.conf
+!/Campus.conf
+!/Travel.conf
 *.yaml
 *.yml
 *.zip
