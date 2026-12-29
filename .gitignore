@@ -1,15 +1,23 @@
-# 设备配置、订阅和打包文件留在本机。
-/local/
-*.conf
+# 本仓库只发布下列 8 个根目录文件。添加新公开文件时，在此按名称放行。
+/*
+!/.gitignore
+!/README.md
 !/Campus.conf
 !/Travel.conf
-*.yaml
-*.yml
-*.zip
-*.bak
+!/AI-Rules.sgmodule
+!/Direct-Whitelist.sgmodule
+!/AI-Rules.yaml
+!/Direct-Whitelist.yaml
+
+# 私有节点、导出配置和备份一律保留在本机。
+/local/
+*.local.yaml
+*.local.yml
 .env
 .env.*
 *.key
 *.pem
 *.p12
+*.zip
+*.bak
 .DS_Store

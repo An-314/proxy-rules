@@ -1,0 +1,99 @@
+# Clash Party | AI 分流规则（公开）
+# 本机应已定义 OpenAI-SOCKS5 策略组。此处不包含任何节点、订阅链接或凭据。
+# 每份需要的订阅按顺序执行 AI-Chain.local.yaml、AI-Rules.yaml、Direct-Whitelist.yaml。
+# 两个规则文件都使用 +rules，后执行的直连白名单在运行配置中优先。
+find-process-mode: always
+
++rules:
+  # 进程规则覆盖匹配进程访问的全部目标。仅对已进入 Mihomo 且能识别进程的流量生效。
+  - 'PROCESS-NAME-REGEX,(?i)^(chatgpt|codex|codex-desktop|skydive)(\.exe)?$,OpenAI-SOCKS5'
+
+  # ChatGPT / OpenAI / Sites / Sora
+  - 'DOMAIN-SUFFIX,chatgpt.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,openai.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,oaistatic.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,oaiusercontent.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,oaistatsig.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,openaimerge.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,chatgpt.site,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,chat.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,searchgpt.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,sora.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,chatgpt.livekit.cloud,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,OpenAI-SOCKS5'
+  - 'DOMAIN,openaiapi-site.azureedge.net,OpenAI-SOCKS5'
+  - 'DOMAIN,openaiassets.blob.core.windows.net,OpenAI-SOCKS5'
+  - 'DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,OpenAI-SOCKS5'
+  - 'DOMAIN,openaicom.imgix.net,OpenAI-SOCKS5'
+  - 'DOMAIN,openaicomproductionae4b.blob.core.windows.net,OpenAI-SOCKS5'
+  - 'DOMAIN,production-openaicom-storage.azureedge.net,OpenAI-SOCKS5'
+  - 'DOMAIN,openai-api.arkoselabs.com,OpenAI-SOCKS5'
+
+  # 登录与验证。其他应用访问以下共享域名也会使用同一出口。
+  - 'DOMAIN,forwarder.workos.com,OpenAI-SOCKS5'
+  - 'DOMAIN,frontend-apps-multi-region.workos.com,OpenAI-SOCKS5'
+  - 'DOMAIN,setup.workos.com,OpenAI-SOCKS5'
+  - 'DOMAIN,cdn.workos.com,OpenAI-SOCKS5'
+  - 'DOMAIN,images.workoscdn.com,OpenAI-SOCKS5'
+  - 'DOMAIN,workos.imgix.net,OpenAI-SOCKS5'
+  - 'DOMAIN,challenges.cloudflare.com,OpenAI-SOCKS5'
+
+  # Claude / Anthropic
+  - 'DOMAIN-SUFFIX,claude.ai,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claude.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claude.app,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,anthropic.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claudeusercontent.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claudemcpcontent.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claudemcpclient.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claudepages.dev,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,antspace.dev,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claude.dev,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claude.new,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claude.site,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,claudestudio.com,OpenAI-SOCKS5'
+  - 'DOMAIN,servd-anthropic-website.b-cdn.net,OpenAI-SOCKS5'
+
+  # Gemini / Google AI
+  - 'DOMAIN-SUFFIX,gemini.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,gemini.google,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,bard.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,gemini.gstatic.com,OpenAI-SOCKS5'
+  - 'DOMAIN,generativelanguage.googleapis.com,OpenAI-SOCKS5'
+  - 'DOMAIN,robinfrontend-pa.googleapis.com,OpenAI-SOCKS5'
+  - 'DOMAIN,webchannel-robinfrontend-pa.googleapis.com,OpenAI-SOCKS5'
+  - 'DOMAIN,proactivebackend-pa.googleapis.com,OpenAI-SOCKS5'
+  - 'DOMAIN,geller-pa.googleapis.com,OpenAI-SOCKS5'
+  - 'DOMAIN,geminiweb-pa.clients.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,geminiweb-pa.clients6.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,appsgenaiserver-pa.googleapis.com,OpenAI-SOCKS5'
+  - 'DOMAIN,appsgenaiserver-pa.clients.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,appsgenaiserver-pa.clients6.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,ai.google.dev,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,aistudio.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,ai.studio,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,makersuite.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,generativeai.google,OpenAI-SOCKS5'
+  - 'DOMAIN,alkalicore-pa.clients.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,alkalicore-pa.clients6.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,alkalimakersuite-pa.clients.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,alkalimakersuite-pa.clients6.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com,OpenAI-SOCKS5'
+  - 'DOMAIN,aisandbox-pa.googleapis.com,OpenAI-SOCKS5'
+
+  # Siri / Apple Intelligence。含部分共用的 Apple 中继和搜索服务。
+  - 'DOMAIN,guzzoni.apple.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,smoot.apple.com,OpenAI-SOCKS5'
+  - 'DOMAIN,apple-relay.apple.com,OpenAI-SOCKS5'
+  - 'DOMAIN,apple-relay.cloudflare.com,OpenAI-SOCKS5'
+  - 'DOMAIN,apple-relay.fastly-edge.com,OpenAI-SOCKS5'
+  - 'DOMAIN,cp4.cloudflare.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,siri.apple.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,api-siri-prod.apple.com,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,apple-relay.akamaized.net,OpenAI-SOCKS5'
+  - 'DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net,OpenAI-SOCKS5'
+  - 'DOMAIN,apple-carry-relay.cloudflare.com,OpenAI-SOCKS5'
+
+  # 可选的临时出口测试。取消下一行注释，测完后重新注释。
+  # - 'DOMAIN,api.ipify.org,OpenAI-SOCKS5'

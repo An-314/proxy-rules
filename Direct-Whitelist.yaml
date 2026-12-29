@@ -1,0 +1,18 @@
+# Clash Party YAML 覆写  ·  Direct-Whitelist
+# 在覆写列表中排在 AI 覆写之后执行。两者都用 +rules，后执行的规则在前面。
+# 将 B 站四条规则从原 Shadowrocket AI 模块并入此处。
++rules:
+  # 个人域名、学校和 Linux
+  - 'DOMAIN-SUFFIX,anzreww.top,DIRECT'
+  - 'DOMAIN-SUFFIX,zsnbxhm.cn,DIRECT'
+  - 'DOMAIN-SUFFIX,tsinghua.edu.cn,DIRECT'
+  - 'DOMAIN-SUFFIX,airelinux.org,DIRECT'
+  # Tailscale。已知 IP 按网段直连，不为其他域名额外发起本地 DNS 解析。
+  - 'DOMAIN-SUFFIX,ts.net,DIRECT'
+  - 'IP-CIDR,100.64.0.0/10,DIRECT,no-resolve'
+  - 'DOMAIN-SUFFIX,tailscale.com,DIRECT'
+  # Bilibili
+  - 'DOMAIN-SUFFIX,bilibili.com,DIRECT'
+  - 'DOMAIN-SUFFIX,bilivideo.com,DIRECT'
+  - 'DOMAIN-SUFFIX,hdslb.com,DIRECT'
+  - 'DOMAIN-SUFFIX,b23.tv,DIRECT'
